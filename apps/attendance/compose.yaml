@@ -1,0 +1,19 @@
+name: margo-attendance-local
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: margo
+      POSTGRES_DB: margo_attendance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run configure}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - attendance-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U margo -d margo_attendance"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  attendance-data:
