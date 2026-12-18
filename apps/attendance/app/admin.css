@@ -1,0 +1,286 @@
+/* ==========================================================================
+   MARGO ADMINISTRATION DESK · EXECUTIVE OPERATIONS
+   High-security controls, audited onboarding, and institutional roster management
+   ========================================================================== */
+
+.admin-shell {
+  --admin-slate: #0f172a;
+  --admin-blue: #2563eb;
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-metric-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 4px;
+  transition: transform 0.18s ease;
+}
+
+.admin-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-metric-card strong {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.admin-metric-card span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.admin-form {
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.admin-form small, .enrollment-form small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* HIGH SECURITY ONE-TIME CREDENTIAL CARD */
+.credential-result {
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+  border: 1.5px solid #eab308;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(234, 179, 8, 0.15);
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.credential-result::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ca8a04, #eab308, var(--accent));
+}
+
+.credential-result .eyebrow {
+  color: #854d0e;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.credential-result .eyebrow::before {
+  background-color: #ca8a04;
+  box-shadow: 0 0 0 2px rgba(202, 138, 4, 0.25);
+}
+
+.credential-result h3 {
+  font-size: 20px;
+  color: #713f12;
+  margin: 10px 0 6px;
+}
+
+.credential-result p {
+  font-size: 13px;
+  color: #854d0e;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.credential-result dl {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.credential-result dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(234, 179, 8, 0.2);
+  padding-bottom: 10px;
+}
+
+.credential-result dl div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.credential-result dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #713f12;
+}
+
+.credential-result dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d231d;
+}
+
+.credential-result code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(202, 138, 4, 0.3);
+  color: #854d0e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.credential-result button.secondary {
+  margin-top: 14px;
+  width: 100%;
+  background: #ffffff;
+  border-color: #ca8a04;
+  color: #713f12;
+}
+
+/* ACCOUNTS DIRECTORY */
+.admin-account-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.admin-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: all 0.18s ease;
+}
+
+.admin-account:hover {
+  background: #ffffff;
+  border-color: rgba(17, 83, 62, 0.2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-account > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-account strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.admin-account small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-account .badge {
+  font-size: 10px;
+  padding: 4px 9px;
+}
+
+.small-action {
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.small-action:hover:not(:disabled) {
+  background: #fff1f2;
+  border-color: rgba(225, 29, 72, 0.3);
+  color: #be123c;
+}
+
+/* ROSTER MANAGEMENT */
+.roster-management {
+  margin-top: 32px;
+}
+
+.enrollment-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  margin: 24px 0 28px;
+  padding: 20px;
+  background: var(--paper);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+.enrollment-form button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.admin-boundary {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADMIN
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .enrollment-form {
+    grid-template-columns: 1fr;
+  }
+  .enrollment-form button {
+    width: 100%;
+  }
+}

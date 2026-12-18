@@ -22,8 +22,13 @@ GRANT SELECT ON identities, credentials, tenants, memberships, periods, courses,
   offerings, teaching, enrollments, logins, rate_limits, sessions, eligible,
   challenges, attendance, audit TO margo_runtime;
 GRANT INSERT, DELETE ON logins TO margo_runtime;
+GRANT INSERT ON identities, credentials, memberships TO margo_runtime;
+GRANT UPDATE(password_hash,must_change_password) ON credentials TO margo_runtime;
+GRANT INSERT ON enrollments TO margo_runtime;
+GRANT UPDATE(active) ON enrollments TO margo_runtime;
 GRANT INSERT, UPDATE ON rate_limits, sessions TO margo_runtime;
 GRANT INSERT ON eligible, challenges, attendance, audit TO margo_runtime;
 GRANT USAGE ON SEQUENCE audit_id_seq TO margo_runtime;
--- No record UPDATE/DELETE, schema DDL, credential edits or enrollment edits.
+-- Runtime can change only password-hash/change-required fields and enrollment status.
+-- Historical attendance/audit records remain immutable through this role.
 -- Tenant isolation remains application-enforced; this is not per-tenant RLS.

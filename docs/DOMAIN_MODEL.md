@@ -123,6 +123,8 @@ Academic structures may include concepts such as:
 
 These concepts are related, but they are not necessarily a strict parent-child hierarchy.
 
+For the current synthetic attendance slice, an administrator may activate or deactivate a student's enrollment in a course offering. This changes eligibility for sessions opened afterward. When a session opens, its eligible roster is captured; later enrollment changes do not rewrite that session's roster. Membership deactivation remains separate and revokes the member's ability to act, while preserving historical attendance. This limited workflow does not settle institutional authority for official enrollment changes; DR-001 through DR-003 remain open.
+
 For example:
 
 ```text

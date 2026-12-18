@@ -25,6 +25,14 @@ Future implementation should include, in proportion to risk:
 - migration and backup/restore verification;
 - pilot demonstrations against real workflows.
 
+## UI life and workflow boundaries
+
+Owner direction, 2026-10-27: the public homepage may use expressive academic typography, paper textures, original illustrations, restrained colour accents and purposeful motion. The connected classroom illustration is explicitly synthetic and must not imply a real saved attendance event. Essential controls work without hover; motion has pause/manual controls, reduced-motion support and visible keyboard focus. Avoid fake social proof, visitor cursors and fabricated analytics. Preserve mobile usability and avoid heavy media on the critical loading path.
+
+Operational workspaces prioritize readable information, fast actions, accurate status and recovery. Animate transitions only when they explain actual application state. Pending, failed, server-confirmed and institutionally approved remain distinct; motion must not imply server confirmation or physical presence. Unavailable capabilities remain honestly labelled.
+
+When the owner asks to **“update the UI”** or **“make the UI feel alive,”** revisit UI-LIFE-001 in `ROADMAP.md`, remind them of missing workflow dependencies, and propose the smallest eligible increment. This is a contextual project reminder, not a scheduled notification. Do not treat deferred features as implemented or begin all of them at once.
+
 ## Delivery quality gates
 
 The first synthetic implementation lives in `apps/attendance`. Its runbook documents reproducible local setup, locked dependencies, database-backed isolation/retry tests, typecheck and build. Raw SQL is bounded to this development schema, not a completed production migration convention. Evidence from `ATT-SLICE-001` must not mark entire foundation workstreams or institutional readiness verified. Existing browser-only prototypes remain reference material.

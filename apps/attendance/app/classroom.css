@@ -1,0 +1,424 @@
+/* ==========================================================================
+   MARGO CLASSROOM SCENE · INTERACTIVE LIVING DEMO
+   High-precision multi-device simulator showing the teaching desk & student phone
+   ========================================================================== */
+
+.hp-classroom {
+  position: relative;
+  min-height: 580px;
+  border: 1px solid rgba(17, 83, 62, 0.16);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #f2f6eb 0%, #e8f0df 100%);
+  box-shadow: 0 20px 50px rgba(10, 36, 29, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  padding: 32px;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(217, 249, 82, 0.15) 0%, transparent 40%),
+    linear-gradient(rgba(17, 83, 62, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 83, 62, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.hp-scene-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--hp-green);
+  opacity: 0.85;
+}
+
+.hp-scene-title {
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 16px 0 24px;
+  font-weight: 700;
+}
+
+.hp-scene-title em {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hp-green);
+}
+
+/* LAPTOP FRAME (TEACHING DESK) */
+.hp-laptop {
+  width: 82%;
+  background: #ffffff;
+  border: 1px solid rgba(17, 83, 62, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(10, 36, 29, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.hp-device-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--hp-line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  background: #fcfdfa;
+  border-radius: 20px 20px 0 0;
+  color: var(--hp-muted);
+}
+
+.hp-device-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hp-emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  animation: pulse-ring 2s infinite;
+}
+
+.hp-laptop-body {
+  padding: 24px;
+}
+
+.hp-device-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--hp-green);
+  opacity: 0.9;
+}
+
+.hp-laptop h3 {
+  font-size: 20px;
+  margin: 8px 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.hp-class-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hp-challenge-art {
+  margin: 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #f3f8e6 0%, #e6f2cb 100%);
+  border: 1px dashed rgba(17, 83, 62, 0.25);
+  border-radius: 14px;
+}
+
+.hp-challenge-art > span:first-child {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--hp-green);
+}
+
+.hp-challenge-art > span:last-child {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--hp-green);
+}
+
+.hp-register {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hp-line);
+}
+
+.hp-register > span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--hp-muted);
+}
+
+.hp-register > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--hp-canvas);
+  border-radius: 12px;
+  border: 1px solid var(--hp-line);
+}
+
+.hp-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.hp-register strong {
+  font-size: 12px;
+}
+
+.hp-recorded, .hp-waiting {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.hp-recorded {
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.hp-waiting {
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* SMARTPHONE FRAME (STUDENT SPACE) */
+.hp-phone {
+  position: absolute;
+  right: 28px;
+  top: 150px;
+  width: 175px;
+  min-height: 290px;
+  background: #ffffff;
+  border: 3px solid #0a241d;
+  border-radius: 28px;
+  padding: 24px 14px 16px;
+  box-shadow: 0 20px 45px rgba(10, 36, 29, 0.18);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.hp-phone-speaker {
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 18px);
+  width: 36px;
+  height: 4px;
+  background: #0a241d;
+  border-radius: 4px;
+}
+
+.hp-phone .hp-device-label {
+  font-size: 8px;
+  text-align: center;
+}
+
+.hp-phone-symbol {
+  display: grid;
+  place-items: center;
+  margin: 14px auto 10px;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--hp-green);
+  border-radius: 50%;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  color: var(--hp-green);
+  background: rgba(217, 249, 82, 0.2);
+}
+
+.hp-phone h3 {
+  font-size: 15px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.hp-phone p {
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.hp-phone-receipt {
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  font-weight: 800;
+  border-top: 1px dashed rgba(17, 83, 62, 0.3);
+  padding-top: 10px;
+  margin-top: auto;
+  text-align: center;
+  color: var(--hp-green);
+}
+
+/* FLOATING STICKER BADGE */
+.hp-scene-sticker {
+  position: absolute;
+  top: 36px;
+  right: 28px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #ffffff;
+  padding: 10px 16px;
+  border: 1px solid var(--hp-line-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(10, 36, 29, 0.08);
+  line-height: 1.5;
+  z-index: 10;
+}
+
+.hp-scene-sticker em {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  color: var(--hp-green);
+}
+
+/* STAGES & DYNAMIC TRANSITIONS */
+.hp-stage-0 .hp-laptop {
+  transform: translateY(0);
+}
+
+.hp-stage-0 .hp-phone {
+  transform: translateY(0) rotate(3deg);
+  background: #fdfdf9;
+}
+
+.hp-stage-1 .hp-laptop {
+  transform: translateY(-4px) scale(0.99);
+}
+
+.hp-stage-1 .hp-phone {
+  transform: translateY(-12px) rotate(-1deg);
+  background: #eff6ff;
+  border-color: #1e3a8a;
+}
+
+.hp-stage-2 .hp-laptop {
+  transform: translateY(0);
+}
+
+.hp-stage-2 .hp-phone {
+  transform: translateY(-8px) rotate(0deg);
+  background: #f0fdf4;
+  border-color: #15803d;
+}
+
+/* CONTROLS BAR */
+.hp-scene-controls {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 6;
+}
+
+.hp-scene-controls button {
+  font-size: 12px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--hp-text);
+  border: 1px solid var(--hp-line-strong);
+  min-height: 38px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.hp-scene-controls > button {
+  background: var(--hp-green);
+  color: #ffffff;
+  border-color: var(--hp-green);
+}
+
+.hp-scene-controls > div {
+  display: flex;
+  gap: 6px;
+}
+
+.hp-scene-controls button[aria-pressed=true] {
+  background: var(--hp-lime);
+  color: var(--hp-green);
+  border-color: rgba(17, 83, 62, 0.3);
+  font-weight: 800;
+}
+
+.hp-scene-controls button > span {
+  font-size: 9px;
+  opacity: 0.8;
+  margin-right: 4px;
+}
+
+.hp .hp-scene-note {
+  font-size: 11px;
+  color: var(--hp-muted);
+  margin: 16px 0 0;
+  position: relative;
+  z-index: 6;
+}
+
+/* ==========================================================================
+   RESPONSIVE CLASSROOM SCENE
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hp-classroom {
+    min-height: 540px;
+    padding: 24px;
+  }
+  .hp-laptop {
+    width: 85%;
+  }
+  .hp-phone {
+    right: 16px;
+    width: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hp-classroom {
+    min-height: auto;
+    padding: 20px;
+  }
+  .hp-scene-sticker {
+    display: none;
+  }
+  .hp-laptop {
+    width: 100%;
+  }
+  .hp-phone {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+    transform: none !important;
+    min-height: 220px;
+  }
+  .hp-scene-controls {
+    margin-top: 24px;
+  }
+  .hp-scene-controls > div {
+    width: 100%;
+  }
+  .hp-scene-controls > div button {
+    flex: 1;
+  }
+}
+
+/* The note duplicates the hero copy and obscures the scene's editorial label. */
+.hp-scene-sticker { display: none; }

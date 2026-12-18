@@ -1,4 +1,8 @@
 export default {
+  // Keep Next's file tracing and Turbopack watch scope inside this app. The
+  // parent user profile has an unrelated package.json/workspace file.
+  outputFileTracingRoot: process.cwd(),
+  turbopack: { root: process.cwd() },
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: [

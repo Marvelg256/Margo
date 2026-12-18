@@ -36,6 +36,32 @@ This is the working register for uncertainty that could materially affect MARGO.
 
 ## Constraints
 
+### QR refinement review — 2026-10-26
+
+Status: proposed refinements, not new approved architecture. The owner's successful
+hosted scan/retry walkthrough is recorded in [HOSTING.md](../apps/attendance/HOSTING.md).
+R-009 remains open: rotating challenges reduce stale replay but do not prevent live
+relay, account sharing, an attendee using absent classmates' accounts, or leaving
+after check-in. Identity uniqueness prevents duplicate rows for one account, not
+multiple accounts controlled by one person. The current slice has no public signup;
+real onboarding and authoritative enrollment remain dependent on DR-002/003.
+
+IP address and browser signals, if introduced, must be treated as fallible review
+signals, never sole proof of identity, proximity or misconduct. Shared hotspots,
+institution Wi-Fi and carrier networks can put legitimate users behind one public
+IP; browser storage can be reset and browser metadata spoofed. Any collection needs
+defined purpose, restricted access, retention, and review/fallback rules first.
+
+Candidate next increment: retain QR; test relay, account switching and concurrent
+same-account retries with synthetic accounts; distinguish saved check-in from
+lecturer-reviewed outcome; design supervised exceptions, corrections and disputes;
+make expiry/rescan/retry states clear. Do not silently grant HOC approval rights.
+Before wider use restore individual credentials, evaluate classroom login bursts
+(current shared login throttle is 120/minute), contention on session-row locking,
+polling cost, and camera/connectivity accessibility. Shorter QR lifetimes or a
+one-browser rule are not accepted substitutes for these controls. GPS/BLE, device
+binding and biometric verification remain unevaluated options, not commitments.
+
 - The documentation-only restriction was narrowed by GOV-002 for ATT-SLICE-001 synthetic implementation. Production/institutional commitments still require the relevant decisions and evidence.
 - No institution-specific fork or hard-coded pilot identity.
 - No premature microservices or global-scale infrastructure.

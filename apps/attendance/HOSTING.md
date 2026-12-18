@@ -1,6 +1,6 @@
 # Hosted synthetic attendance test
 
-Status: prepared for Vercel and Supabase evaluation; not deployed or cloud-verified.
+Status: Supabase test setup and runtime connection verified; Vercel deployment and paired-device operation remain unverified.
 This extends ATT-SLICE-001 for the owner's paired-device tests. It does not approve
 institutional use, finalize DR-001–003, or establish a permanent hosting provider.
 
@@ -24,8 +24,9 @@ institutional use, finalize DR-001–003, or establish a permanent hosting provi
    connection. Privately give `margo_runtime` LOGIN and a strong unique password
    using the database administrator's secure workflow. Do not commit that SQL
    password statement. Confirm it has no owner/admin role memberships. Runtime
-   privileges allow the application's operations, but no attendance/audit edits
-   or deletes, credential changes, enrollment changes or schema creation.
+   privileges allow the application's operations, including changing only the
+   password-hash/change-required credential fields and enrollment active status.
+   Attendance/audit history edits or deletes and schema creation remain denied.
 5. Keep the Data API disabled. The SQL also revokes PUBLIC, anon and authenticated
    access to the slice's tables. Tenant boundaries are enforced by the server;
    the shared runtime role is not a per-tenant database isolation mechanism.
@@ -86,15 +87,53 @@ and interrupted requests. Record actual results, device/browser, date and deploy
 revision here before calling paired-device operation verified. A QR still can be
 forwarded live and does not prove proximity.
 
-Cloud verification: **NOT RUN**. Physical Android scan: **NOT RUN**.
+Supabase verification on 2026-10-26: initially empty public schema initialized with
+six synthetic identities and zero attendance records. The session-pooler setup
+connection and transaction-pooler runtime connection use verified client TLS with
+the downloaded provider CA. The runtime role has no superuser, database-creation,
+role-creation or RLS-bypass attributes; it can insert attendance but cannot update
+or delete attendance, delete audit records, change credentials, or create public
+tables. Runtime values are stored in ignored `.env.vercel`; setup-only secrets
+remain in ignored `.env.hosted`. Neither file belongs in GitHub. Data API off was
+observed in the owner's dashboard screenshot; it was not independently queried.
+
+Vercel deployment: owner-deployed; public pages independently checked. Physical
+scan/check-in: owner-reported successful below; not independently observed.
+
+Later 2026-10-26 update: the owner deployed revision `33cd863` to
+https://margo-ruddy.vercel.app. Public homepage and both sign-in pages returned
+HTTP 200. The owner's initial Vercel logs showed `Invalid URL` inside the login
+handler. A subsequent owner report confirms sign-in now works; the exact intervening
+configuration change and deployed revision were not independently verified.
+
+Owner-reported walkthrough on 2026-10-26: lecturer login, session creation and QR
+display worked; student scanning and confirmation returned a saved check-in;
+repeated scanning returned an already-recorded/no-duplicate response; lecturer
+counts reflected recorded check-ins. The owner tried multiple browsers. Exact
+device/browser combinations, simultaneous distinct accounts, closed/expired-session
+rejection, and interrupted-network recovery are not established by this report.
+This is functional demonstration evidence, not proof of physical classroom
+presence, independently inspected database uniqueness, or institutional validation.
+
+At the owner's explicit request, only lecturer, student and student2 were reset
+to an owner-selected shared, simple test password. Their stored hashes were
+verified, existing sessions revoked, and the ignored setup file updated. This is
+a temporary exception to distinct hosted passwords for disposable synthetic
+testing; credentials are not documented here. Other account and database
+passwords are unchanged. Restore distinct strong passwords before broader access
+or real data. The initializer still requires distinct long hosted passwords and
+does not serve as a password reset tool.
 
 Local verification on 2026-10-26: all 15 reported tests passed (11 attendance
 scenarios plus their parent, two hosting configuration tests, one database
 privilege test); TypeScript checks and optimized Next.js build passed. The
-privilege test applies the runtime grants in a disposable transactional context,
-records attendance/audit, and confirms history edits/deletes, credential and
-enrollment changes, and schema creation are denied. These results do not verify
-Supabase project settings, a remote TLS handshake, or Vercel quota availability.
+privilege test applies the then-current runtime grants in a disposable transactional
+context, records attendance/audit, and confirms history edits/deletes, credential
+and enrollment changes, and schema creation are denied. The permissions have since
+been deliberately narrowed to allow password-hash and first-use prompt-state updates and
+enrollment active-state changes; the updated privilege test has not been run.
+These results do not verify Supabase project settings, a remote TLS handshake, or
+Vercel quota availability.
 
 If the release fails, stop the test deployment or revert application code to the
 last verified revision. Preserve database records; do not drop tables or reset the

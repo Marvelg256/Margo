@@ -221,6 +221,53 @@ P0-WS1 and P0-WS4 are **VERIFIED** for the documentation baseline, subject to no
 
 ## Roadmap maintenance
 
+### HOME-001 — Platform homepage (2026-10-26)
+
+**Status: IMPLEMENTED; OWNER REVIEW PENDING.** The owner requested the homepage first and explicitly deferred administrator implementation. This is an incremental change to the existing attendance application, not another prototype or a completed institutional release.
+
+Scope: communicate the wider platform vision; distinguish available attendance testing from future learning/community capabilities; provide student, lecturer and administrator entry points; add purposeful motion and responsive layouts. The illustrated walkthrough has play/pause and manual steps, uses synthetic examples, and does not record attendance. No recorded video is included.
+
+Acceptance: existing sign-in routes remain accessible; administrator entry points to the real bounded admin workflow; no public self-registration; keyboard-operable controls and visible focus; reduced-motion styles; readable phone and desktop layouts without horizontal overflow; clear current/future labels. Verification: production build and TypeScript passed on 2026-10-26. Browser visual, keyboard and interaction checks remain pending because browser access was disabled in the review environment. Build success alone does not complete those checks. No deployment is claimed for this increment.
+
+Dependencies: existing attendance entries and product/authorization rules. Exit: desktop and phone walkthrough verified, owner accepts homepage, and any defects are corrected. No full Phase 1 or Phase 2 workstream is completed by this item.
+
+### UI-LIFE-001 — Deferred experience checkpoint
+
+**Status: DEFERRED.** Owner requested this checkpoint on 2026-10-27. Reminder trigger: a later request to “update the UI” or “make the UI feel alive.” Review [UI boundaries](ENGINEERING.md#ui-life-and-workflow-boundaries) before expanding motion or visual claims.
+
+| Deferred improvement | Dependency / release condition | Acceptance and verification |
+|---|---|---|
+| Short real product video | Polished lecturer/student flow with stable screens and synthetic data; review recording for secrets | Optional playback, captions or equivalent text, lightweight poster/loading; content matches actual behavior |
+| Administrator interactions | ADMIN-001 account creation and ADMIN-002 password/roster lifecycle implemented | Real scoped actions, truthful success/failure, keyboard/phone walkthrough and access-control verification |
+| Attendance status and reconnect transitions | Verified pending/retry/confirmed states | Never report success before persistence; demonstrate recovery from network failure |
+| Analytics visualization | Agreed metric definitions, data sources, permission scopes and empty/error states | Counts reconcile with source records; no invented approval, presence or performance claims |
+| Learning, study and community interactions | Their own approved workflows and access/moderation rules | Working entry points only after underlying workflows pass acceptance |
+| Cross-workspace motion polish | Relevant workflows stable | Touch, keyboard, reduced-motion and responsive review; measured loading performance |
+
+Current HOME-001 refinement adds a connected classroom illustration with play/pause/manual controls, paper styling, coloured academic accents and expressive typography. It is not a recorded video or a live register. Build evidence and visual review remain separate. For each deferred row, meet its dependency, implement a bounded increment, review and record verification. No blanket completion or new workflow implementation is authorized by this checkpoint. Administrator account creation and the first roster/password lifecycle slice are now implemented locally; their browser and database-backed checks remain pending.
+
+### ADMIN-001 — Controlled account creation
+
+**Status: IMPLEMENTED LOCALLY; HOSTED DEPLOYMENT AND OWNER WALKTHROUGH PENDING.** A dedicated `/admin` entry now authenticates an `admin` membership. An authorized administrator can create a student or lecturer membership within the current tenant. Each created account receives a generated initial password shown once in the admin workspace; account creation does not enroll the person or grant additional authority. The action is audited. Existing student and lecturer test entries remain available.
+
+Owner-requested direction: a dedicated administrator login, permitted administrators create student and lecturer accounts, and each new account receives a different system-generated initial password that balances usability and security. Preserve existing synthetic test logins during the transition. No public self-registration. Lecturer-led student creation is deferred until explicit administrator delegation is designed and authorized.
+
+Before implementation, review administrator bootstrap, tenant and organizational scope, identity/duplicate handling, initial credential delivery and change/reset rules, and the separation of account creation, membership and enrollment. Short memorable credentials must not become shared passwords. DR-001, DR-002 and DR-003 remain **PROVISIONAL/OPEN**; this direction does not settle their remaining questions.
+
+Acceptance: unauthorized and cross-tenant creation denied; permitted creation auditable; distinct temporary credentials issued safely; account creation grants no implicit course enrollment or unrestricted administrative authority. Existing local service checks were recorded before ADMIN-002. Hosted schema/runtime grants, the current browser walkthrough and institutional bootstrap policy remain open.
+
+### ADMIN-002 — Password lifecycle and course roster management
+
+**Status: IMPLEMENTED LOCALLY; DATABASE AND BROWSER VERIFICATION PENDING.** Builds on ADMIN-001 without deleting existing synthetic accounts, sessions or attendance. New accounts receive a unique generated temporary password shown once. At first sign-in, the user may change it or skip; skipping keeps the password valid and the user can change it later from Account security. Users can change their own password after confirming the current one. Tenant administrators can issue a new temporary password to an active student or lecturer; the reset revokes active sessions and offers the same optional change prompt at next sign-in. No interface returns a stored password, and lecturers cannot reset student credentials. An administrator can enroll an active student in a tenant-scoped course offering or deactivate that enrollment for future sessions. Login and institutional ID remain separate fields. A numeric student-number format is a pilot possibility, not a platform-wide constraint.
+
+Requirements: REQ-SEC-001, REQ-SEC-004, REQ-SEC-005, REQ-DOM-002, REQ-DOM-004 and REQ-OPS-001. Design sources: `DOMAIN_MODEL.md`, `SECURITY.md`, `DECISIONS.md`; DR-001–003 remain **PROVISIONAL/OPEN**.
+
+Acceptance: unauthenticated/non-admin/cross-tenant reset and enrollment requests fail; created/reset credentials are unique and shown once; the user can change the temporary password at first sign-in or skip, keep using it, and change it later from Account security; self-change requires the current password; password changes and administrator resets revoke existing sessions; names, login identifiers and institutional IDs are never user-editable in this slice; only the administrator manages student enrollment; roster changes affect future sessions, not an existing session snapshot; membership deactivation still blocks actions; prior attendance and audit records remain intact. Every accepted change or skipped prompt is audited.
+
+Verification: TypeScript check passed on 2026-10-28. Database-backed route checks, privilege test, optional change/skip and reset lifecycle, enrollment authorization, snapshot behavior, browser/mobile walkthrough and hosted runtime grants remain pending. Existing records were not cleared. No bulk CSV imports, institutional authority approval, name-correction workflow, administrator account recovery, HOC delegation, SSO or official matric-number policy is included.
+
+Dependencies: ADMIN-001, tenant course offering and active student account. Exit: create or reset an account, claim it with a new password, enroll it, open a session, change the enrollment and verify that the original session roster/attendance remain unchanged while future sessions use the updated roster. Review with the owner before extending the administrator workflow.
+
 ### ATT-SLICE-001 — Connected synthetic attendance increment
 
 **Status: IN PROGRESS.** Scope authorized by GOV-002. Partial implementation across P1-WS1, P1-WS3–5, P1-WS7–8 and P2-WS1–4; none of those entire workstreams is thereby complete. The preceding status baseline describes the original approved plan; this subsection tracks the subsequent bounded exception.
@@ -234,6 +281,32 @@ Acceptance: no simulated success, only assigned lecturers can operate sessions, 
 Deferred: CSV, HOC/admin interfaces and delegation, corrections/disputes/approval, proximity, offline authority, institutional rollout. Under GOV-003, remote synthetic hosting preparation is now in scope; it is not a verified deployment. Exit: paired lecturer/student walkthrough at phone and desktop sizes; supported physical phone scan over a secure reachable origin; documented limitations accepted. Then review the next small increment before expanding scope.
 
 Hosted test substep (2026-10-26): prepare verified TLS, restricted runtime access, distinct synthetic passwords and Vercel settings; run local checks; push reviewed source; configure the isolated Supabase project; attempt deployment; verify two physical Android devices. Dependencies: private credentials, provider plan eligibility and available quota. Acceptance and pending cloud verification are recorded in the [hosting runbook](../apps/attendance/HOSTING.md). Status: **IN PROGRESS**; no claim of production readiness.
+
+### ATT-REPORT-001 — Cross-session attendance register and export
+
+**Status: IMPLEMENTED LOCALLY; VERIFICATION PENDING.** Adds the next bounded synthetic workflow after attendance capture. It does not authorize institutional attendance policy or treat MARGO's current records as approved academic outcomes.
+
+Requirements: REQ-ATT-004, REQ-ATT-001, REQ-SEC-001, REQ-PLAT-001 and REQ-OPS-001. Design sources: `ATTENDANCE.md`, `ATTENDANCE_WORKFLOW_SPEC.md`, `SECURITY.md` and the session roster snapshot behavior described in `DOMAIN_MODEL.md`. Related decisions: D-007, D-009; DR-001 remains PROVISIONAL/OPEN.
+
+Deliverables: a lecturer report limited to assigned offerings; a tenant administrator report; session history and per-session eligible roster detail; per-learner summaries calculated only across snapshots where the learner was eligible; a CSV export containing session, timestamp, method, provenance and approval context. Missing check-ins are labelled unconfirmed, never approved absence. CSV cells are escaped and formula-leading values neutralized.
+
+Acceptance: session eligible and recorded counts reconcile with saved rows; student course summaries sum only the relevant captured session rosters; session-level detail matches the source records; lecturers cannot read unassigned offerings; administrators cannot read another tenant; students and unauthenticated requests cannot access registers or export; CSV opens as a valid UTF-8 spreadsheet-compatible file without interpreting attacker-controlled text as formulas. No historical record is changed by report generation or export.
+
+Verification: typecheck passed on 2026-10-28. Production build was attempted but is blocked in this Windows environment: Turbopack cannot create a dependency junction (access denied), and the Webpack fallback cannot create a `.next` directory (EPERM). Review query scope and CSV handling; run database-backed checks for reconciliation, unassigned lecturer, student denial, tenant isolation and export content; manually review a report after recording several synthetic sessions, including one with an unconfirmed learner. Those checks remain pending; no hosted deployment is claimed.
+
+Dependencies: ATT-SLICE-001's session and opening-roster persistence. Deferred: formal absence decisions, approval/correction workflow, institution-approved report templates, scheduled delivery, automated exports/write-back, configurable retention, broad analytics and large-scale streaming export. Exit: the acceptance checks pass and a synthetic multi-session demonstration shows totals and exported rows reconciling with the underlying records. This item does not mark Phase 1 or Phase 2 complete.
+
+### PROFILE-001 — Basic personal profile and password visibility
+
+**Status: IMPLEMENTED LOCALLY; REVIEW PENDING.** Adds a compact profile entry to student, lecturer and administrator workspaces. Profile fields are read-only and derived from the authenticated server session: display name, account login, tenant institutional ID and role. The avatar is generated from initials; there is no photo upload or image storage. Password inputs provide a local show/hide control.
+
+Requirements: REQ-PLAT-007 and REQ-SEC-005. Design sources: `DOMAIN_MODEL.md` and `SECURITY.md`; identity, membership and institutional identifiers remain distinct.
+
+Acceptance: each role sees only their own authenticated profile; displayed institutional ID and role match the active tenant membership; profile fields cannot be edited; no profile image is sent or stored; show/hide reveals only the value already typed in that input and works with keyboard and screen-reader labels; Account security remains reachable from the profile menu.
+
+Verification: TypeScript check passed on 2026-10-28. Database-backed scope checks and browser/mobile keyboard and screen-reader review remain pending.
+
+Dependencies: authenticated profile data returned by the server. Deferred: editable names or institutional identifiers, photo upload/storage, external profile providers and institution-managed profile synchronization. Exit: verify all three roles, tenant-specific identifiers and password visibility controls in the local browser; confirm the menu fits small screens.
 
 Every major roadmap item must identify status, requirements and decisions served, dependencies, acceptance criteria, verification evidence, deferred scope, and exit condition.
 

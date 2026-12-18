@@ -4,6 +4,14 @@
 
 ## Run locally
 
+Homepage update (`HOME-001`, 2026-10-26): the root page now introduces the wider MARGO vision, provides an interactive illustrated attendance walkthrough, and links to student, lecturer and administrator sign-in. The walkthrough is an illustration, not a live attendance session or recorded video. Existing attendance behavior is unchanged. Build/TypeScript passed; desktop/mobile visual and keyboard review and owner acceptance are pending. See [roadmap](../../docs/ROADMAP.md) for the bounded administrator scope and remaining review work.
+
+Administrator increments (`ADMIN-001` and `ADMIN-002`, 2026-10-27/28): open `/admin` for the dedicated administrator entry. The seeded local administrator uses the privately configured synthetic setup password. Create a student or lecturer with an administrator-managed name, account login and institutional ID. The login and institutional ID remain separate fields; the eventual identifier format is not assumed here. Each new account receives a unique temporary password displayed once. At first sign-in, the user can change it or skip and keep using it; a password-change option remains available later under **My profile → Account security**. An administrator can issue a reset for an active student or lecturer; this revokes their sessions and displays a new temporary password once, with the same optional prompt. Users can change their own password by confirming the current one. No administrator or lecturer can read a stored password. The administrator can enroll an active student into a course offering or deactivate that enrollment for future sessions. A session's captured roster is preserved after later enrollment changes; a deactivated membership still cannot act. Existing records are preserved. CSV bulk import, student-name correction, administrator account recovery, lecturer delegation and institutional onboarding remain out of scope.
+
+Profile increment (`PROFILE-001`): select **My profile** in the student, lecturer or administrator workspace to view the signed-in person's name, account login, institutional ID and role. The avatar uses initials only. Photo upload, image storage and editing identity fields are not enabled. Login and password fields include a local show/hide control.
+
+Attendance reporting increment (`ATT-REPORT-001`): after signing in as the assigned `lecturer` or tenant `administrator`, open **Attendance reports** in the workspace header or visit `/reports`. Select a course offering to review session totals, captured roster sizes, per-learner recorded rates and individual session registers. Download CSV for the offering. The report uses the eligibility snapshot captured when each session opened; “no check-in recorded” is explicitly unconfirmed, not an absence decision. Student accounts cannot access the report. This increment is implemented locally; database-backed authorization/reconciliation and browser review are pending.
+
 Prerequisites: Node 24, npm and running Docker Desktop with Linux containers. From `apps/attendance`:
 
 ```text
@@ -14,7 +22,7 @@ npm run db:setup
 npm run dev
 ```
 
-Open **http://localhost:3000** (use this hostname, not `127.0.0.1`, because request-origin validation is exact). `npm run configure` creates ignored `.env.local` with random development secrets and preserves an existing file. Do not commit or share it. The development database is on loopback port 55432 with a persistent Docker volume. Seeding is additive and does not reset saved attendance or replace account passwords.
+Open **http://localhost:3000** (use this hostname, not `127.0.0.1`, because request-origin validation is exact). `npm run configure` creates ignored `.env.local` with random development secrets and preserves an existing file. Do not commit or share it. The development database is on loopback port 55432 with a persistent Docker volume. Seeding is additive and does not reset saved attendance or replace account passwords. Schema setup adds the account password-change flag without deleting or rewriting records.
 
 Synthetic accounts:
 
@@ -28,6 +36,8 @@ Synthetic accounts:
 | `/lecturer` | `unassigned` | No teaching assignment |
 
 All seeded accounts use the generated `DEMO_PASSWORD` in `.env.local`. This shared password is a synthetic testing convenience, never a production credential scheme. Credentials are stored as salted scrypt hashes; browser sessions use random server-held, hashed tokens and HttpOnly cookies. Changing the configuration password does not reset existing credentials.
+
+Local owner walkthrough recovery (2026-10-28): the stored local passwords for `administrator`, `lecturer` and `student` were reset to the configured `DEMO_PASSWORD_ADMINISTRATOR` value. The other synthetic accounts continue to use `DEMO_PASSWORD`. This updated only the local PostgreSQL volume; it did not change hosted Vercel/Supabase credentials. The setup script preserves stored hashes on rerun.
 
 For a production-build local check: `npm run build`, then `npm start`. Both default scripts bind to loopback. Stop the application with Ctrl+C. `docker compose --env-file .env.local stop` stops PostgreSQL without deleting records. Do not delete the volume to troubleshoot without understanding the loss of saved demonstration data.
 

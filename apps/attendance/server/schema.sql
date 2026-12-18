@@ -1,8 +1,14 @@
 -- Synthetic vertical-slice schema, not an approved production domain model.
 CREATE TABLE IF NOT EXISTS identities (id text PRIMARY KEY, name text NOT NULL);
 CREATE TABLE IF NOT EXISTS credentials (identity_id text PRIMARY KEY REFERENCES identities, login text UNIQUE NOT NULL, password_hash text NOT NULL);
+ALTER TABLE credentials ADD COLUMN IF NOT EXISTS must_change_password boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS tenants (id text PRIMARY KEY, name text NOT NULL);
-CREATE TABLE IF NOT EXISTS memberships (tenant_id text REFERENCES tenants, identity_id text REFERENCES identities, role text NOT NULL CHECK(role IN ('lecturer','student')), active boolean NOT NULL DEFAULT true, institutional_id text NOT NULL, PRIMARY KEY(tenant_id,identity_id), UNIQUE(tenant_id,institutional_id));
+CREATE TABLE IF NOT EXISTS memberships (tenant_id text REFERENCES tenants, identity_id text REFERENCES identities, role text NOT NULL CHECK(role IN ('admin','lecturer','student')), active boolean NOT NULL DEFAULT true, institutional_id text NOT NULL, PRIMARY KEY(tenant_id,identity_id), UNIQUE(tenant_id,institutional_id));
+DO $$ BEGIN
+  ALTER TABLE memberships DROP CONSTRAINT IF EXISTS memberships_role_check;
+  ALTER TABLE memberships ADD CONSTRAINT memberships_role_check CHECK(role IN ('admin','lecturer','student'));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 CREATE TABLE IF NOT EXISTS periods (tenant_id text REFERENCES tenants, id text, label text NOT NULL, PRIMARY KEY(tenant_id,id));
 CREATE TABLE IF NOT EXISTS courses (tenant_id text REFERENCES tenants, id text, name text NOT NULL, PRIMARY KEY(tenant_id,id));
 CREATE TABLE IF NOT EXISTS offerings (tenant_id text, id text, course_id text NOT NULL, period_id text NOT NULL, label text NOT NULL, PRIMARY KEY(tenant_id,id), FOREIGN KEY(tenant_id,course_id) REFERENCES courses, FOREIGN KEY(tenant_id,period_id) REFERENCES periods);
